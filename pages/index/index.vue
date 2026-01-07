@@ -1,16 +1,19 @@
 <template>
-	<view style="padding-top: 100rpx;">
-		<div style="text-align: center;font-size: 30px;margin-bottom: 20px;">吃什么嘞？</div>
-		<div class="card" v-if="curItem.text">
-			<div>{{curItem.text}}</div>
+	<div class="phone">
+		<view style="padding-top: 80rpx;">
 
-			<image style="width: 100px;height: 100px;margin-top: 10px;
-" v-if="curItem.imgs&&curItem.imgs.length" :src="curItem.imgs[0].src" mode="aspectFill"></image>
-		</div>
+			<div class="card">
+				<div style="text-align: center;font-size: 30px;margin-bottom: 10px;">吃什么嘞？</div>
+				<div>{{curItem.text}}</div>
 
-		<LuckyWheel ref="myLucky" width="700rpx" height="700rpx" :blocks="blocks" :prizes="prizes" :buttons="buttons"
-			:defaultStyle="defaultStyle" @start="startCallBack" @end="endCallBack" />
-	</view>
+				<image style="width: 150px;height: 100px;margin-top: 10px;
+		" v-if="curItem.imgs&&curItem.imgs.length" :src="curItem.imgs[0].src" mode="aspectFill"></image>
+			</div>
+
+			<LuckyWheel ref="myLucky" width="355px" height="700rpx" :blocks="blocks" :prizes="prizes" :buttons="buttons"
+				:defaultStyle="defaultStyle" @start="startCallBack" @end="endCallBack" />
+		</view>
+	</div>
 </template>
 
 <script>
@@ -114,6 +117,12 @@
 			}, {
 				text: '粥',
 				img: '/static/海鲜粥.jpg'
+			}, {
+				text: '红薯',
+				img: '/static/红薯.jpg'
+			}, {
+				text: '冰淇淋',
+				img: '/static/冰淇淋.jpg'
 			}]
 			const renderList = list.slice().reverse()
 
@@ -205,6 +214,18 @@
 </script>
 
 <style>
+	.phone {
+		width: 375px;
+		/* 设计稿宽度 */
+		height: 667px;
+		/* 设计稿高度 */
+		margin: 0 auto;
+		background: #fff;
+		background-image: url(/static/背景图.jpg);
+		background-size: 100%;
+		transition: all 0.5s;
+	}
+
 	.card {
 		flex-direction: column;
 		width: 50%;
@@ -216,9 +237,12 @@
 		justify-content: center;
 		/* 水平居中 */
 		font-size: 25px;
-		background: linear-gradient(135deg, #e9e8fe, #b8c5f2);
+		background: linear-gradient(135deg,
+				rgba(233, 232, 254, 1),
+				rgba(184, 197, 242, 1));
+		;
 		border-radius: 16px;
-		padding: 24px;
+		padding: 14px;
 		box-shadow: 0 6px 18px rgba(97, 125, 242, 0.25);
 	}
 </style>
